@@ -44,17 +44,26 @@
 .flip-card {
   perspective: 1000px;
   height: 470px;
+  cursor: pointer;
 }
 
 .flip-inner {
   position: relative;
   height: 100%;
+  -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
-  transition: transform 0.1s;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  will-change: transform;
 }
 
-.flip-card:hover .flip-inner,
-.flip-card:focus-within .flip-inner {
+@media (hover: hover) {
+  .flip-card:hover .flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.flip-card:focus-visible .flip-inner,
+.flip-card.is-flipped .flip-inner {
   transform: rotateY(180deg);
 }
 
@@ -62,8 +71,13 @@
 .flip-back {
   position: absolute;
   inset: 0;
+  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   overflow: hidden;
+}
+
+.flip-front {
+  transform: rotateY(0deg);
 }
 
 .flip-back {

@@ -164,7 +164,7 @@ if ($("flip-movies")) {
             <div class="p-3 bg-white border-top">
               <div class="d-flex gap-1 mb-1"><span class="badge rounded-pill ${m.status === "now-showing" ? "text-bg-dark" : "text-bg-light border"}">${m.badge}</span>${m.imax ? '<span class="badge rounded-pill text-bg-light border">IMAX</span>' : ""}</div>
               <h5 class="fw-bold mb-0">${m.title}</h5>
-              <small class="text-secondary">Hover to flip for details &rarr;</small>
+              <small class="text-secondary">Hover or tap to flip for details &rarr;</small>
             </div>
           </div>
           <div class="flip-back card border-dark rounded-3 bg-light p-4 d-flex flex-column justify-content-between">
@@ -187,6 +187,15 @@ if ($("flip-movies")) {
         </div>
       </article>
     </div>`).join("");
+
+  // Allow tap-to-flip on mobile / iPhone touchscreens (without blocking links)
+  $("flip-movies").querySelectorAll(".flip-card").forEach((card) => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const flipped = card.classList.toggle("is-flipped");
+      if (!flipped) card.blur();
+    });
+  });
 }
 
 // 5. SHOWTIMES PAGE (Date, Format & Film Filter)
