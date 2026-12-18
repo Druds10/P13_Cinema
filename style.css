@@ -1,0 +1,162 @@
+/* MONO Cinema — Tiny Custom CSS (Bootstrap 5 handles everything else!) */
+:root {
+  --bs-body-font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.poster-img {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  width: 100%;
+}
+
+.hover-lift {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  /* x , bottom , 16px spread */
+}
+
+/* 1. Pure CSS Filter Tabs + 3D Flip Cards (movies.html) */
+.tab-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#tab-all:checked~.tab-labels label[for="tab-all"],
+#tab-now:checked~.tab-labels label[for="tab-now"],
+#tab-soon:checked~.tab-labels label[for="tab-soon"],
+#tab-imax:checked~.tab-labels label[for="tab-imax"] {
+  background: #0a0a0a;
+  color: #fff;
+  border-color: #0a0a0a;
+}
+
+#tab-now:checked~.row .flip-col:not([data-status="now-showing"]),
+#tab-soon:checked~.row .flip-col:not([data-status="coming-soon"]),
+#tab-imax:checked~.row .flip-col:not([data-imax="true"]) {
+  display: none;
+}
+
+.flip-card {
+  perspective: 1000px;
+  height: 470px;
+}
+
+.flip-inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.1s;
+}
+
+.flip-card:hover .flip-inner,
+.flip-card:focus-within .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* 2. Curved Screen, 7x8 Seat Map & Digital Ticket Barcode (booking.html) */
+.screen {
+  width: min(85%, 420px);
+  /* 85% for phone, 420px for laptop*/
+  height: 16px;
+  margin: 0 auto 4px;
+  /* top right-left bottom*/
+  border-top: 3px solid #0a0a0a;
+  border-radius: 50% / 100% 100% 0 0;
+}
+
+.seat-map {
+  display: grid;
+  gap: clamp(4px, 1vw, 8px);
+  /* at least 4px, 1% width of screen, maximam 8 px*/
+  max-width: 500px;
+  margin: 0 auto;
+  align-items: center;
+  grid-template-columns: 18px repeat(4, 1fr) clamp(8px, 2.5vw, 22px) repeat(4, 1fr) 18px;
+}
+
+.seat {
+  aspect-ratio: 1 / 0.92;
+  border-radius: 6px;
+  font: 600 0.7rem monospace;
+  border: 1.5px solid #d4d4d4;
+  background: #fff;
+  color: #0a0a0a;
+  transition: 0.15s;
+}
+
+.seat[data-tier="premium"] {
+  background: #f6f6f6;
+  border-color: #a3a3a3;
+}
+
+.seat[data-tier="vip"] {
+  background: #efefef;
+  border-color: #525252;
+}
+
+.seat:not(:disabled):hover {
+  border-color: #0a0a0a;
+  transform: translateY(-2px);
+}
+
+.seat.selected {
+  background: #0a0a0a;
+  color: #fff;
+  border-color: #0a0a0a;
+}
+
+.seat:disabled {
+  background: #efefef;
+  color: #a3a3a3;
+  border-color: #e5e5e5;
+  cursor: not-allowed;
+}
+
+.swatch {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 1.5px solid #d4d4d4;
+  font-size: 0.7rem;
+}
+
+.barcode {
+  width: 100%;
+  max-width: 240px;
+  height: 36px;
+  /* from 0 till 5  */
+  background: repeating-linear-gradient(90deg, #0a0a0a 0 2px, transparent 2px 5px, #0a0a0a 5px 8px, transparent 8px 11px, #0a0a0a 11px 12px, transparent 12px 16px);
+}
+
+@media print {
+
+  header,
+  footer,
+  .hide-print {
+    display: none !important;
+  }
+
+  .ticket {
+    max-width: 400px;
+    margin: 2rem auto;
+  }
+}
